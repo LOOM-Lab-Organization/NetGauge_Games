@@ -138,6 +138,11 @@ body {
   text-transform: uppercase;
 }
 .target-description { border-left: 4px solid var(--spartan-green); padding-left: .7rem; }
+.landmark-reference { margin: 0 0 1rem; }
+.landmark-reference img { display: block; width: 100%; max-height: 230px; object-fit: contain;
+  box-sizing: border-box; background: #dce8dd; border: 3px solid var(--spartan-green); }
+.landmark-reference figcaption { margin-top: .25rem; color: var(--spartan-green); font-size: .8125rem; }
+.landmark-reference a { color: inherit; text-decoration: underline; }
 .passage button,
 .passage a.link-internal {
   display: inline-block;
@@ -166,14 +171,16 @@ body {
 </style><script role="script" id="twine-user-script" type="text/twine-javascript">
 Config.history.maxStates = 1;
 
-// Route coordinates and landmark histories: https://virtualtour.msu.edu/tour/campus-highlights-tour/
-// Library entrances: https://lib.msu.edu/contact
+// Landmark histories: https://virtualtour.msu.edu/tour/campus-highlights-tour/
+// Check-in pins use outdoor approaches to doors mapped by MSU GIS and paths and landmarks from OpenStreetMap.
+// https://maps.msu.edu/interactive/ | https://www.openstreetmap.org/copyright
+// Library approach: https://lib.msu.edu/directions
 setup.stops = [
   {
     "name": "Broad Art Museum",
-    "latitude": 42.733068,
-    "longitude": -84.47693,
-    "directions": "Start on the sidewalk by the museum’s entrance on East Circle Drive.",
+    "latitude": 42.732742,
+    "longitude": -84.47702,
+    "directions": "Take the pedestrian path between Berkey Hall and the museum. Check in on the plaza outside the museum’s west entrance.",
     "target": "Find the angular, ribbed metal building at the east end of the route.",
     "question": "Who designed the building with the folded stainless-steel exterior?",
     "options": [
@@ -182,13 +189,20 @@ setup.stops = [
       "I. M. Pei"
     ],
     "correct": 0,
-    "fact": "Zaha Hadid designed the museum. Its folded steel exterior looks different as you walk past."
+    "fact": "Zaha Hadid designed the museum. Its folded steel exterior looks different as you walk past.",
+    "photo": {
+      "file": "broad.jpg",
+      "alt": "Angular, ribbed stainless-steel exterior of the Broad Art Museum.",
+      "author": "Dj1997",
+      "source": "https://commons.wikimedia.org/wiki/File:MSU_Broad_Art_Museum_exterior_1.jpg",
+      "license": "by-sa/3.0"
+    }
   },
   {
     "name": "MSU Union",
-    "latitude": 42.734296,
-    "longitude": -84.482652,
-    "directions": "Follow the campus-side sidewalk west along Grand River Avenue to the north end of West Circle Drive.",
+    "latitude": 42.734025,
+    "longitude": -84.483119,
+    "directions": "Follow the campus-side sidewalk west along Grand River Avenue. Check in at the main doors facing the lawn on the south side of the Union.",
     "target": "Find the MSU Union entrance and look for the building’s name outside.",
     "question": "How did students and other supporters help build the Union?",
     "options": [
@@ -197,13 +211,20 @@ setup.stops = [
       "They cast its bronze doors"
     ],
     "correct": 1,
-    "fact": "Students, faculty, alumni and supporters helped dig the basement by hand. The Union opened in 1925."
+    "fact": "Students, faculty, alumni and supporters helped dig the basement by hand. The Union opened in 1925.",
+    "photo": {
+      "file": "union.jpg",
+      "alt": "The red-brick MSU Union seen from its lawn.",
+      "author": "Jeffness",
+      "source": "https://commons.wikimedia.org/wiki/File:MSU_Union.jpg",
+      "license": "by-sa/2.5"
+    }
   },
   {
     "name": "Beaumont Tower",
-    "latitude": 42.732431,
-    "longitude": -84.482014,
-    "directions": "Head south on the West Circle Drive sidewalks, then follow the paved path into the lawn.",
+    "latitude": 42.73189,
+    "longitude": -84.48228,
+    "directions": "Follow the paved paths south from the Union. Check in on the paved area just south of the tower.",
     "target": "Find the stone clock tower on the lawn.",
     "question": "Which earlier MSU building stood on the site of Beaumont Tower?",
     "options": [
@@ -212,13 +233,20 @@ setup.stops = [
       "College Hall"
     ],
     "correct": 2,
-    "fact": "Beaumont Tower marks the former site of College Hall, MSU’s first academic building."
+    "fact": "Beaumont Tower marks the former site of College Hall, MSU’s first academic building.",
+    "photo": {
+      "file": "beaumont.jpg",
+      "alt": "Beaumont Tower framed by trees and a paved walk.",
+      "author": "Jeffness",
+      "source": "https://commons.wikimedia.org/wiki/File:MSU_Beaumont_Tower_1.jpg",
+      "license": "by-sa/2.5"
+    }
   },
   {
     "name": "Red Cedar Entrance",
-    "latitude": 42.730859,
-    "longitude": -84.483372,
-    "directions": "Follow the paths south to the Main Library. Walk around to the south side and stay on the paved path.",
+    "latitude": 42.730634,
+    "longitude": -84.483071,
+    "directions": "Go to the Main Library’s south side. Check in on the paved approach to the Red Cedar doors, at the library end of the pedestrian bridge.",
     "target": "Find the library door that faces the Red Cedar River.",
     "question": "What is the name of the Main Library’s other entrance, on West Circle Drive?",
     "options": [
@@ -227,14 +255,22 @@ setup.stops = [
       "Spartan Entrance"
     ],
     "correct": 1,
-    "fact": "The Main Library’s Beaumont Entrance faces West Circle Drive. The Red Cedar Entrance faces the river."
+    "fact": "The Main Library’s Beaumont Entrance faces West Circle Drive. The Red Cedar Entrance faces the river.",
+    "photo": {
+      "file": "library.jpg",
+      "alt": "Brick and glass exterior of the MSU Main Library.",
+      "author": "Paul R. Burley",
+      "source": "https://commons.wikimedia.org/wiki/File:Michigan_State_University_Library_2016-1467.jpg",
+      "license": "by-sa/4.0",
+      "note": "Library exterior. Use the river-side doors."
+    }
   },
   {
     "name": "Spartan Stadium",
-    "latitude": 42.728186,
-    "longitude": -84.484876,
-    "directions": "Use a pedestrian bridge across the Red Cedar River and follow the sidewalks to the stadium.",
-    "target": "Find the stadium gates and stop on the public sidewalk outside.",
+    "latitude": 42.72923,
+    "longitude": -84.48555,
+    "directions": "Cross the Red Cedar River on the library pedestrian bridge. Follow the public sidewalk to Gate J at the northwest side of the stadium.",
+    "target": "Find Gate J on the stadium’s northwest side and stop outside the gate.",
     "question": "Which MSU team calls Spartan Stadium home?",
     "options": [
       "Football",
@@ -242,13 +278,20 @@ setup.stops = [
       "Basketball"
     ],
     "correct": 0,
-    "fact": "Spartan Stadium is MSU’s football venue. The original Spartan Statue is kept inside the stadium tower."
+    "fact": "Spartan Stadium is MSU’s football venue. The original Spartan Statue is kept inside the stadium tower.",
+    "photo": {
+      "file": "stadium.jpg",
+      "alt": "Brick and glass exterior of Spartan Stadium.",
+      "author": "Jeffness",
+      "source": "https://commons.wikimedia.org/wiki/File:MSU_Spartan_Stadium_Facade.jpg",
+      "license": "by-sa/2.5"
+    }
   },
   {
     "name": "Sparty Statue",
-    "latitude": 42.731131,
-    "longitude": -84.487499,
-    "directions": "Head northwest toward Chestnut Road and Kalamazoo Street. Approach the sculpture from the pedestrian area.",
+    "latitude": 42.731083,
+    "longitude": -84.487519,
+    "directions": "Head northwest on campus sidewalks toward Chestnut Road and Kalamazoo Street. Check in from the paved viewing area at the bronze statue.",
     "target": "Find the outdoor bronze Spartan and its brick base.",
     "question": "Who guards the bronze statue during the Sparty Watch tradition?",
     "options": [
@@ -257,11 +300,20 @@ setup.stops = [
       "The Spartan Marching Band"
     ],
     "correct": 2,
-    "fact": "The Spartan Marching Band guards the outdoor statue before the Michigan game in a tradition called Sparty Watch."
+    "fact": "The Spartan Marching Band guards the outdoor statue before the Michigan game in a tradition called Sparty Watch.",
+    "photo": {
+      "file": "sparty.jpg",
+      "alt": "Outdoor bronze Spartan Statue standing on its brick pedestal.",
+      "author": "Betsy Weber",
+      "source": "https://commons.wikimedia.org/wiki/File:Celebrating_July_4th_(4763165504).jpg",
+      "license": "by/2.0",
+      "note": "Photo cropped to show the statue."
+    }
   }
 ];
 
-const checkInRadius = 100; // meters, allowing for outdoor viewing areas and phone GPS variation
+const checkInRadius = 35; // meters from the mapped outdoor check-in point
+const maxGpsAccuracy = 30; // maximum reported horizontal uncertainty, in meters
 let pendingLocation;
 let pendingMeasurement;
 let requestNumber = 0;
@@ -298,6 +350,8 @@ window.onLocationJSON = function (json) {
   if (!pendingLocation || result.context !== pendingLocation.id || State.passage !== 'Clue') return;
   if (!Number.isFinite(result.latitude) || !Number.isFinite(result.longitude)) {
     finishCheckIn('Location is unavailable. Turn on location services, allow access, and try again.');
+  } else if (!Number.isFinite(result.accuracyMeters) || result.accuracyMeters <= 0 || result.accuracyMeters > maxGpsAccuracy) {
+    finishCheckIn('Your location isn’t precise enough yet. Enable precise location, step into an open outdoor area, and try again.');
   } else if (distanceInMeters(result.latitude, result.longitude, currentStop()) > checkInRadius) {
     finishCheckIn('You’re still outside this stop. Move closer to the landmark and tap Found It again.');
   } else {
@@ -305,6 +359,19 @@ window.onLocationJSON = function (json) {
     Engine.play('Checkpoint');
   }
 };
+
+function showLandmarkPhoto(photo) {
+  const image = find('#landmark-photo');
+  image.alt = photo.alt;
+  image.src = 'images/msu_scavenger_hunt/' + photo.file;
+  const source = find('#photo-source');
+  source.href = photo.source;
+  source.textContent = photo.author;
+  const license = find('#photo-license');
+  license.href = 'https://creativecommons.org/licenses/' + photo.license + '/';
+  license.textContent = 'CC ' + photo.license.replace('/', ' ').toUpperCase();
+  setText('#photo-note', photo.note ? ' · ' + photo.note : '');
+}
 
 function finishMeasurement(status) {
   clearTimeout(pendingMeasurement.timer);
@@ -335,6 +402,7 @@ $(document).on(':passagedisplay', function () {
       setText('#stop-name', stop.name);
       setText('#directions', stop.directions);
       setText('#target', stop.target);
+      showLandmarkPhoto(stop.photo);
       break;
     case 'Checkpoint':
       setText('#landmark-found', 'Found: ' + stop.name);
@@ -413,6 +481,10 @@ $(document).on('click', '#next-stop', function () {
 &lt;/section&gt;</tw-passagedata>
 <tw-passagedata pid="3" name="Clue" tags="nobr" position="375,150" size="100,100">&lt;section class=&quot;hunt-screen&quot;&gt;
 &lt;p id=&quot;progress&quot; class=&quot;stop-counter&quot;&gt;&lt;/p&gt;
+&lt;figure class=&quot;landmark-reference&quot;&gt;
+&lt;img id=&quot;landmark-photo&quot; alt=&quot;&quot;&gt;
+&lt;figcaption&gt;Photo by &lt;a id=&quot;photo-source&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;&lt;/a&gt; · &lt;a id=&quot;photo-license&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;&lt;/a&gt;&lt;span id=&quot;photo-note&quot;&gt;&lt;/span&gt;&lt;/figcaption&gt;
+&lt;/figure&gt;
 &lt;h1 id=&quot;stop-name&quot;&gt;&lt;/h1&gt;
 &lt;p id=&quot;target&quot; class=&quot;target-description&quot;&gt;&lt;/p&gt;
 &lt;p id=&quot;directions&quot;&gt;&lt;/p&gt;

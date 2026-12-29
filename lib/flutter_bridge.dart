@@ -450,6 +450,7 @@ class _WebViewPageState extends State<WebViewPage> {
       reply = {
         'latitude': loc.position.latitude,
         'longitude': loc.position.longitude,
+        'accuracyMeters': loc.position.accuracy,
         'context': context, // echo back context
       };
     }
