@@ -195,10 +195,10 @@ setup.stops = [
     "correct": 0,
     "fact": "The lounge is in Room 184. MSU lists walk-in play among the activities it hosts.",
     "photo": {
-      "file": "esports-guide.png",
-      "alt": "Campus map marking the outdoor check-in point for Alienware Esports Lounge.",
-      "author": "OpenStreetMap contributors",
-      "source": "https://www.openstreetmap.org/copyright"
+      "url": "https://comartsci.msu.edu/sites/default/files/2024-01/Alienware_MSU_Selects-001-768px.png",
+      "alt": "The glass doors and Alienware MSU Esports Lounge sign outside Room 184.",
+      "author": "MSU ComArtSci",
+      "source": "https://comartsci.msu.edu/about/newsroom/news/dell-alienware-invests-esports-lounge-msu"
     }
   },
   {
@@ -216,10 +216,10 @@ setup.stops = [
     "correct": 1,
     "fact": "The Department of Forestry is based in the Natural Resources Building at 480 Wilson Road.",
     "photo": {
-      "file": "natural-resources-guide.png",
-      "alt": "Campus map marking the outdoor check-in point for Natural Resources Building.",
-      "author": "OpenStreetMap contributors",
-      "source": "https://www.openstreetmap.org/copyright"
+      "url": "https://maps.msu.edu/interactive/__public/img/map-images/natural_resources.jpg",
+      "alt": "The recessed Natural Resources Building courtyard entrance between ivy-covered walls.",
+      "author": "MSU Campus Maps",
+      "source": "https://maps.msu.edu/interactive/index.php?location=NR"
     }
   },
   {
@@ -237,10 +237,10 @@ setup.stops = [
     "correct": 2,
     "fact": "MSU horticulture researchers and other departments use the greenhouses for plant science research.",
     "photo": {
-      "file": "greenhouses-guide.png",
-      "alt": "Campus map marking the outdoor check-in point for Plant Science Greenhouses.",
-      "author": "OpenStreetMap contributors",
-      "source": "https://www.openstreetmap.org/copyright"
+      "url": "https://msutoday.msu.edu/_next/image?url=https%3A%2F%2Fmsu-p-001.sitecorecontenthub.cloud%2Fapi%2Fpublic%2Fcontent%2F4096ca3637dd41c3b6fffb470ee880ed%3Fv%3D335d1240&w=1080&q=75",
+      "alt": "Glass walls and roofs of the renovated MSU Plant Science Research Greenhouses.",
+      "author": "Derrick L. Turner, MSUToday",
+      "source": "https://msutoday.msu.edu/news/2026/05/plant-science-greenhouses"
     }
   },
   {
@@ -280,10 +280,10 @@ setup.stops = [
     "correct": 1,
     "fact": "The main Dairy Store is in Anthony Hall, where MSU produces ice cream and other dairy products.",
     "photo": {
-      "file": "dairy-guide.png",
-      "alt": "Campus map marking the outdoor check-in point for MSU Dairy Store.",
-      "author": "OpenStreetMap contributors",
-      "source": "https://www.openstreetmap.org/copyright"
+      "url": "https://maps.msu.edu/interactive/__public/img/map-images/dairy.jpg",
+      "alt": "An outdoor view of the MSU Dairy Store doors at Anthony Hall below a green Dairy Store sign.",
+      "author": "MSU Campus Maps",
+      "source": "https://maps.msu.edu/interactive/index.php?location=EF5Z"
     }
   },
   {
@@ -301,10 +301,11 @@ setup.stops = [
     "correct": 2,
     "fact": "Engineering Design Day is where students present designs they developed in class.",
     "photo": {
-      "file": "engineering-guide.png",
-      "alt": "Campus map marking the outdoor check-in point for Engineering Building.",
-      "author": "OpenStreetMap contributors",
-      "source": "https://www.openstreetmap.org/copyright"
+      "url": "https://seit.egr.msu.edu/images/slider/4.jpg",
+      "alt": "The College of Engineering sign and a recessed entrance on the exterior of the Engineering Building.",
+      "author": "MSU SEIT Lab",
+      "source": "https://seit.egr.msu.edu/",
+      "note": "Building exterior. Use the west entrance for check-in."
     }
   }
 ];
@@ -361,11 +362,15 @@ window.onLocationJSON = function (json) {
 function showLandmarkPhoto(photo) {
   const image = find('#landmark-photo');
   image.alt = photo.alt;
-  image.src = 'images/msu_scavenger_hunt/' + photo.file;
+  image.addEventListener('error', () => {
+    image.hidden = true;
+    find('#photo-unavailable').hidden = false;
+  }, {once: true});
+  image.src = photo.url ?? 'images/msu_scavenger_hunt/' + photo.file;
   const source = find('#photo-source');
   source.href = photo.source;
   source.textContent = photo.author;
-  setText('#photo-credit', photo.license ? 'Photo by ' : 'Map data © ');
+  setText('#photo-credit', photo.license ? 'Photo by ' : 'Photo source: ');
   const license = find('#photo-license');
   find('#photo-license-credit').hidden = !photo.license;
   if (photo.license) {
@@ -495,6 +500,7 @@ $(document).on('click', '#next-stop', function () {
 &lt;p id=&quot;progress&quot; class=&quot;stop-counter&quot;&gt;&lt;/p&gt;
 &lt;figure class=&quot;landmark-reference&quot;&gt;
 &lt;img id=&quot;landmark-photo&quot; alt=&quot;&quot;&gt;
+&lt;p id=&quot;photo-unavailable&quot; role=&quot;status&quot; hidden&gt;Photo unavailable. Follow the directions below to find this stop.&lt;/p&gt;
 &lt;figcaption&gt;&lt;span id=&quot;photo-credit&quot;&gt;&lt;/span&gt;&lt;a id=&quot;photo-source&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;&lt;/a&gt;&lt;span id=&quot;photo-license-credit&quot;&gt; · &lt;a id=&quot;photo-license&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;&lt;/a&gt;&lt;/span&gt;&lt;span id=&quot;photo-note&quot;&gt;&lt;/span&gt;&lt;/figcaption&gt;
 &lt;/figure&gt;
 &lt;h1 id=&quot;stop-name&quot;&gt;&lt;/h1&gt;
