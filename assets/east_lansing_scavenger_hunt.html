@@ -174,145 +174,142 @@ Config.history.maxStates = 1;
 // Landmark histories: https://virtualtour.msu.edu/tour/campus-highlights-tour/
 // Check-in pins use outdoor approaches to doors mapped by MSU GIS and paths and landmarks from OpenStreetMap.
 // https://maps.msu.edu/interactive/ | https://www.openstreetmap.org/copyright
-// Library approach: https://lib.msu.edu/directions
-// Museum: https://museum.msu.edu/exhibition/second-floor-landing/
-// Café: https://eatatstate.msu.edu/campus-dining/starbucks
+// Lounge: https://comartsci.msu.edu/esports/alienware-esports-lounge
+// Greenhouses: https://www.canr.msu.edu/hrt/about-us/facilities/
+// Planetarium: https://tour.msu.edu/locations/planetarium
+// Dairy Store: https://virtualtour.msu.edu/tour/agriculture-environment/anthony-hall/
+// Engineering west entrance: https://designday.msu.edu/maps-directions
 setup.stops = [
   {
-    "name": "Broad Art Museum",
-    "latitude": 42.732742,
-    "longitude": -84.47702,
-    "directions": "Take the pedestrian path between Berkey Hall and the museum. Check in on the plaza outside the museum’s west entrance.",
-    "target": "Find the angular, ribbed metal building at the east end of the route.",
-    "question": "Who designed the building with the folded stainless-steel exterior?",
+    "name": "Alienware Esports Lounge",
+    "latitude": 42.722927,
+    "longitude": -84.481171,
+    "directions": "Start at Room 184 inside ComArtSci, 404 Wilson Road. After spotting the lounge, go outside to the north doors facing Wilson Road to check in.",
+    "target": "Find the Alienware MSU Esports Lounge sign. If the lounge is closed, start at the marked north entrance.",
+    "question": "Where in ComArtSci is the Alienware MSU Esports Lounge?",
     "options": [
-      "Zaha Hadid",
-      "Frank Lloyd Wright",
-      "I. M. Pei"
+      "Room 184",
+      "Room 404",
+      "Room 12"
     ],
     "correct": 0,
-    "fact": "Zaha Hadid designed the museum. Its folded steel exterior looks different as you walk past.",
+    "fact": "The lounge is in Room 184. MSU lists walk-in play among the activities it hosts.",
     "photo": {
-      "file": "broad.jpg",
-      "alt": "Angular, ribbed stainless-steel exterior of the Broad Art Museum.",
-      "author": "Dj1997",
-      "source": "https://commons.wikimedia.org/wiki/File:MSU_Broad_Art_Museum_exterior_1.jpg",
-      "license": "by-sa/3.0"
-    }
-  },
-  {
-    "name": "MSU Museum Entrance",
-    "latitude": 42.73168,
-    "longitude": -84.48169,
-    "directions": "From the Broad Art Museum, follow campus sidewalks west toward West Circle Drive. Check in on the sidewalk outside the museum at 409 West Circle Drive.",
-    "target": "Find the stone arch with MUSEUM carved above the front doors.",
-    "question": "Which animals’ skeletons can visitors see on the museum’s second-floor landing?",
-    "options": [
-      "African and Asian elephants",
-      "Giraffes and okapis",
-      "Camels and llamas"
-    ],
-    "correct": 0,
-    "fact": "The landing displays African and Asian elephant skeletons alongside a mammoth skull.",
-    "photo": {
-      "file": "museum.jpg",
-      "alt": "Stone arch and front doors of the MSU Museum, with MUSEUM carved overhead.",
-      "author": "Paul R. Burley",
-      "source": "https://commons.wikimedia.org/wiki/File:Michigan_State_University_Museum_East_Lansing_Entrance_2016-1456.jpg",
-      "license": "by-sa/4.0"
-    }
-  },
-  {
-    "name": "Beaumont Tower",
-    "latitude": 42.73189,
-    "longitude": -84.48228,
-    "directions": "From the museum entrance, walk west on the paved campus paths. Check in on the paved area just south of the tower.",
-    "target": "Find the stone clock tower on the lawn.",
-    "question": "Which earlier MSU building stood on the site of Beaumont Tower?",
-    "options": [
-      "Student Services",
-      "Spartan Stadium",
-      "College Hall"
-    ],
-    "correct": 2,
-    "fact": "Beaumont Tower marks the former site of College Hall, MSU’s first academic building.",
-    "photo": {
-      "file": "beaumont.jpg",
-      "alt": "Beaumont Tower framed by trees and a paved walk.",
-      "author": "Jeffness",
-      "source": "https://commons.wikimedia.org/wiki/File:MSU_Beaumont_Tower_1.jpg",
-      "license": "by-sa/2.5"
-    }
-  },
-  {
-    "name": "Red Cedar Entrance",
-    "latitude": 42.730634,
-    "longitude": -84.483071,
-    "directions": "Go to the Main Library’s south side. Check in on the paved approach to the Red Cedar doors, at the library end of the pedestrian bridge.",
-    "target": "Find the library door that faces the Red Cedar River.",
-    "question": "What is the name of the Main Library’s other entrance, on West Circle Drive?",
-    "options": [
-      "North Hall Entrance",
-      "Beaumont Entrance",
-      "Spartan Entrance"
-    ],
-    "correct": 1,
-    "fact": "The Main Library’s Beaumont Entrance faces West Circle Drive. The Red Cedar Entrance faces the river.",
-    "photo": {
-      "file": "library.jpg",
-      "alt": "Brick and glass exterior of the MSU Main Library.",
-      "author": "Paul R. Burley",
-      "source": "https://commons.wikimedia.org/wiki/File:Michigan_State_University_Library_2016-1467.jpg",
-      "license": "by-sa/4.0",
-      "note": "Library exterior. Use the river-side doors."
-    }
-  },
-  {
-    "name": "1855 Place Starbucks",
-    "latitude": 42.728697,
-    "longitude": -84.494458,
-    "directions": "From the library, head west to Harrison Road. Use a marked crossing to reach 500 S Harrison Road.",
-    "target": "Find the Starbucks sign at 1855 Place and check in outside the north entrance.",
-    "question": "Where is the other full-service Starbucks operated by MSU Culinary Services?",
-    "options": [
-      "At Beaumont Tower",
-      "At Spartan Stadium",
-      "At the Main Library"
-    ],
-    "correct": 2,
-    "fact": "MSU Culinary Services operates full-service Starbucks locations at 1855 Place and the Main Library, where you stopped earlier.",
-    "photo": {
-      "file": "1855-guide.png",
-      "alt": "Map showing the check-in on the north side of 1855 Place, just west of South Harrison Road.",
+      "file": "esports-guide.png",
+      "alt": "Campus map marking the outdoor check-in point for Alienware Esports Lounge.",
       "author": "OpenStreetMap contributors",
       "source": "https://www.openstreetmap.org/copyright"
     }
   },
   {
-    "name": "Sparty Statue",
-    "latitude": 42.731083,
-    "longitude": -84.487519,
-    "directions": "From 1855 Place, head east toward campus on Kalamazoo Street. Use marked crossings and approach the statue from the paved viewing area near Chestnut Road.",
-    "target": "Find the outdoor bronze Spartan and its brick base.",
-    "question": "Who guards the bronze statue during the Sparty Watch tradition?",
+    "name": "Natural Resources Building",
+    "latitude": 42.722668,
+    "longitude": -84.478834,
+    "directions": "Walk east on the south-side Wilson Road sidewalk. Turn into the paved courtyard path at 480 Wilson Road.",
+    "target": "Find the recessed Natural Resources Building courtyard entrance. Check in from the path outside.",
+    "question": "Which MSU department is based in the Natural Resources Building?",
     "options": [
-      "MSU Libraries staff",
-      "The university tour guides",
-      "The Spartan Marching Band"
+      "Astronomy",
+      "Forestry",
+      "Journalism"
+    ],
+    "correct": 1,
+    "fact": "The Department of Forestry is based in the Natural Resources Building at 480 Wilson Road.",
+    "photo": {
+      "file": "natural-resources-guide.png",
+      "alt": "Campus map marking the outdoor check-in point for Natural Resources Building.",
+      "author": "OpenStreetMap contributors",
+      "source": "https://www.openstreetmap.org/copyright"
+    }
+  },
+  {
+    "name": "Plant Science Greenhouses",
+    "latitude": 42.723083,
+    "longitude": -84.47728,
+    "directions": "Return to the Wilson Road sidewalk and continue east past Farm Lane using the marked crossing. Stay on the south side of Wilson Road.",
+    "target": "Spot the rows of glass greenhouses. Check in from the sidewalk, outside the research area.",
+    "question": "What are these greenhouses used for?",
+    "options": [
+      "Ice skating",
+      "Broadcasting",
+      "Plant science research"
     ],
     "correct": 2,
-    "fact": "The Spartan Marching Band guards the outdoor statue before the Michigan game in a tradition called Sparty Watch.",
+    "fact": "MSU horticulture researchers and other departments use the greenhouses for plant science research.",
     "photo": {
-      "file": "sparty.jpg",
-      "alt": "Outdoor bronze Spartan Statue standing on its brick pedestal.",
-      "author": "Betsy Weber",
-      "source": "https://commons.wikimedia.org/wiki/File:Celebrating_July_4th_(4763165504).jpg",
-      "license": "by/2.0",
-      "note": "Photo cropped to show the statue."
+      "file": "greenhouses-guide.png",
+      "alt": "Campus map marking the outdoor check-in point for Plant Science Greenhouses.",
+      "author": "OpenStreetMap contributors",
+      "source": "https://www.openstreetmap.org/copyright"
+    }
+  },
+  {
+    "name": "Abrams Planetarium",
+    "latitude": 42.72561,
+    "longitude": -84.47636,
+    "directions": "Use a marked crossing on Wilson Road to head north through campus toward 755 Science Road. Check in on the walk outside the west doors.",
+    "target": "Find the Abrams Planetarium entrance at the west end of the building.",
+    "question": "What is projected on the dome in the planetarium’s sky theater?",
+    "options": [
+      "Star shows",
+      "Basketball games",
+      "Greenhouse data"
+    ],
+    "correct": 0,
+    "fact": "The sky theater presents astronomy shows on a hemispherical dome.",
+    "photo": {
+      "file": "abrams.jpg",
+      "alt": "Outdoor view of Abrams Planetarium.",
+      "author": "Lovelac7~commonswiki (attributed)",
+      "source": "https://commons.wikimedia.org/wiki/File:Abrams_Planetarium.jpg",
+      "license": "by/2.5"
+    }
+  },
+  {
+    "name": "MSU Dairy Store",
+    "latitude": 42.724382,
+    "longitude": -84.478319,
+    "directions": "Walk southwest toward Farm Lane and cross at a marked crossing. Head to the Dairy Store storefront at Anthony Hall.",
+    "target": "Find the MSU Dairy Store sign and check in on the pavement just outside the storefront.",
+    "question": "Where is the Dairy Store’s ice cream made?",
+    "options": [
+      "At the stadium",
+      "On the MSU campus",
+      "At the planetarium"
+    ],
+    "correct": 1,
+    "fact": "The main Dairy Store is in Anthony Hall, where MSU produces ice cream and other dairy products.",
+    "photo": {
+      "file": "dairy-guide.png",
+      "alt": "Campus map marking the outdoor check-in point for MSU Dairy Store.",
+      "author": "OpenStreetMap contributors",
+      "source": "https://www.openstreetmap.org/copyright"
+    }
+  },
+  {
+    "name": "Engineering Building",
+    "latitude": 42.724016,
+    "longitude": -84.48205,
+    "directions": "Follow campus sidewalks west to the Engineering Building’s circle drive on Red Cedar Road. Check in outside the west entrance.",
+    "target": "Find the west-side Engineering Building doors by the circle drive. After finishing, follow the sidewalks south and cross Wilson Road back to ComArtSci.",
+    "question": "What event does MSU Engineering host to showcase student designs?",
+    "options": [
+      "Sparty Watch",
+      "Sky Calendar",
+      "Design Day"
+    ],
+    "correct": 2,
+    "fact": "Engineering Design Day is where students present designs they developed in class.",
+    "photo": {
+      "file": "engineering-guide.png",
+      "alt": "Campus map marking the outdoor check-in point for Engineering Building.",
+      "author": "OpenStreetMap contributors",
+      "source": "https://www.openstreetmap.org/copyright"
     }
   }
 ];
 
+const routeId = 'comartsci-loop';
 const checkInRadius = 35; // meters from the mapped outdoor check-in point
 const maxGpsAccuracy = 30; // maximum reported horizontal uncertainty, in meters
 let pendingLocation;
@@ -357,7 +354,6 @@ window.onLocationJSON = function (json) {
     finishCheckIn('You’re still outside this stop. Move closer to the landmark and tap Found It again.');
   } else {
     finishCheckIn('');
-    State.variables.checkedInLandmark = currentStop().name;
     Engine.play('Checkpoint');
   }
 };
@@ -401,16 +397,18 @@ window.onMeasurementResult = function (result) {
 };
 
 $(document).on(':passagedisplay', function () {
-  const stop = currentStop();
-  const index = State.variables.stopIndex;
   const passage = State.passage;
-  // A save at the former Union or stadium checkpoint resumes at the replacement's clue.
-  if ((index === 1 || index === 4) && (passage === 'Checkpoint' || passage === 'Trivia')
-    && State.variables.checkedInLandmark !== stop.name) {
-    setTimeout(() => Engine.play('Clue'), 0);
-    return;
+  // A save from the old cross-campus route starts at ComArtSci.
+  if (State.variables.routeId !== routeId) {
+    State.variables.routeId = routeId;
+    State.variables.stopIndex = 0;
+    if (passage !== 'Start') {
+      setTimeout(() => Engine.play('Start'), 0);
+      return;
+    }
   }
-  switch (State.passage) {
+  const stop = currentStop();
+  switch (passage) {
     case 'Clue':
       setText('#progress', 'Stop ' + (State.variables.stopIndex + 1) + ' of ' + setup.stops.length);
       setText('#stop-name', stop.name);
@@ -488,9 +486,9 @@ $(document).on('click', '#next-stop', function () {
 <tw-passagedata pid="1" name="StoryInit" tags="nobr" position="125,150" size="100,100">&lt;&lt;set $stopIndex to 0&gt;&gt;</tw-passagedata>
 <tw-passagedata pid="2" name="Start" tags="nobr" position="250,150" size="100,100">&lt;section class=&quot;hunt-screen&quot;&gt;
 &lt;h1&gt;East Lansing Scavenger Hunt&lt;/h1&gt;
-&lt;p&gt;Find six outdoor landmarks on the MSU campus, from the Broad Art Museum to the bronze Sparty Statue.&lt;/p&gt;
+&lt;p&gt;Start at the Alienware Esports Lounge in ComArtSci, Room 184. Visit six nearby stops, then return to class from the Engineering Building.&lt;/p&gt;
 &lt;p&gt;At each stop, tap &lt;strong&gt;Found It&lt;/strong&gt;, measure your internet connection, and answer a question about the landmark.&lt;/p&gt;
-&lt;p&gt;Allow about 45–65 minutes. Stay on public sidewalks and use marked crossings.&lt;/p&gt;
+&lt;p&gt;The loop is about 1.8 km, including the walk back to ComArtSci. Allow 30–45 minutes. All GPS check-ins are outdoors.&lt;/p&gt;
 &lt;&lt;button &quot;Start hunt&quot; &quot;Clue&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;
 &lt;/section&gt;</tw-passagedata>
 <tw-passagedata pid="3" name="Clue" tags="nobr" position="375,150" size="100,100">&lt;section class=&quot;hunt-screen&quot;&gt;
@@ -515,7 +513,7 @@ $(document).on('click', '#next-stop', function () {
 &lt;/section&gt;</tw-passagedata>
 <tw-passagedata pid="5" name="finishGame" tags="nobr" position="625,150" size="100,100">&lt;section class=&quot;hunt-screen&quot;&gt;
 &lt;h1&gt;Hunt complete!&lt;/h1&gt;
-&lt;p&gt;You found all six MSU landmarks and finished the campus quiz.&lt;/p&gt;
+&lt;p&gt;You found all six stops. Follow the Red Cedar Road sidewalk south, then use a marked crossing to return to ComArtSci on Wilson Road.&lt;/p&gt;
 &lt;p&gt;Tap the app’s back button to return to the game catalog.&lt;/p&gt;
 &lt;/section&gt;</tw-passagedata>
 <tw-passagedata pid="6" name="Trivia" tags="nobr" position="750,150" size="100,100">&lt;section class=&quot;hunt-screen&quot;&gt;

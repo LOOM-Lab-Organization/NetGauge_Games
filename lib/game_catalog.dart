@@ -124,8 +124,8 @@ Future<void> showCustomPopup(BuildContext context, GameData game) {
   }
   if (game.text == eastLansingScavengerHuntTitle) {
     title = eastLansingScavengerHuntTitle;
-    content = 'Find six outdoor MSU landmarks, measure internet connectivity, '
-        'and answer campus trivia along the way.';
+    content = 'Start at the Alienware Esports Lounge and follow a six-stop '
+        'walking loop around ComArtSci, with speed tests and MSU trivia.';
     gameURL = 'east_lansing_scavenger_hunt.html';
   }
   if (game.text == "Measure Internet") {
