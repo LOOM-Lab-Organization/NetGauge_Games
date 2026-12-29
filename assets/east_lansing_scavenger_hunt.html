@@ -106,70 +106,162 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
 	</div>
 	<tw-storydata name="East Lansing Scavenger Hunt" startnode="2" creator="Twine" creator-version="2.10.0" format="SugarCube" format-version="2.37.3" ifid="EDF0E4F9-C826-43BE-A3D7-2A27287A1430" options="" tags="" zoom="1" hidden><style role="stylesheet" id="twine-user-stylesheet" type="text/twine-css">
 #ui-bar { display: none; }
-#story { margin: 1.2rem; }
+#story, #ui-bar.stowed ~ #story { margin: clamp(14px, 4vw, 36px); }
 #passages { max-width: 34rem; }
-body { background: #f5f8f6; color: #172b25; font: 1.125rem/1.5 system-ui, sans-serif; }
-.passage h1 { margin: 0 0 .7rem; font-size: 1.65rem; line-height: 1.2; }
-.passage p { margin: .7rem 0; }
-.passage button { background: #18453b; border: 1px solid #18453b; border-radius: .45rem;
-  color: white; padding: .6rem .9rem; min-height: 44px; font: inherit; margin: .25rem .25rem .25rem 0; }
-.passage button:disabled { opacity: .6; cursor: default; }
-.passage button.secondary { color: #18453b; background: transparent; }
-.passage input[type=text] { display: block; width: 100%; max-width: 25rem; min-height: 44px;
-  box-sizing: border-box; margin: .35rem 0 .5rem; padding: .5rem; color: #172b25;
-  background: white; border: 1px solid #536c63; border-radius: .35rem; font: inherit; }
-.passage [role=status] { min-height: 1.5em; }
+body {
+  --spartan-green: #18453b;
+  --deep-green: #0e3029;
+  --paper: #f3f7ef;
+  --ink: #142e27;
+  background: var(--spartan-green);
+  color: var(--ink);
+  font: 1.0625rem/1.5 system-ui, sans-serif;
+}
+.hunt-screen {
+  background: var(--paper);
+  border: 4px solid var(--deep-green);
+  /* Offset square edges give the panel a stepped, pixel-style frame. */
+  box-shadow: 0 -4px 0 -1px #a7cbb5, 4px 0 0 -1px #a7cbb5,
+    0 4px 0 -1px #a7cbb5, -4px 0 0 -1px #a7cbb5, 7px 7px 0 #0e3029;
+  padding: clamp(16px, 4.5vw, 28px);
+}
+.passage h1 { color: var(--spartan-green); margin: 0 0 .65rem; font-size: clamp(1.55rem, 6vw, 2.1rem); line-height: 1.15; }
+.passage p { margin: .65rem 0; }
+.passage .stop-counter {
+  display: inline-block;
+  background: var(--spartan-green);
+  color: #fff;
+  margin: 0 0 .85rem;
+  padding: .2rem .55rem;
+  font: 700 .8rem/1.5 ui-monospace, monospace;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.target-description { border-left: 4px solid var(--spartan-green); padding-left: .7rem; }
+.passage button,
+.passage a.link-internal {
+  display: inline-block;
+  min-height: 44px;
+  box-sizing: border-box;
+  background: var(--spartan-green);
+  border: 2px solid var(--deep-green);
+  border-radius: 0;
+  color: #fff;
+  padding: .55rem .8rem;
+  font: inherit;
+  margin: .4rem .3rem .2rem 0;
+  touch-action: manipulation;
+}
+.passage button:focus-visible,
+.passage a:focus-visible { outline: 3px solid #27604f; outline-offset: 3px; }
+.passage button:disabled { opacity: .65; cursor: default; }
+.passage button.secondary { color: var(--spartan-green); background: transparent; }
+.passage .asset-button { display: block; margin: 1rem auto .2rem; background: transparent; border: 0; padding: 0; }
+.passage .asset-button img { display: block; width: 150px; max-width: 100%; height: auto; }
+.passage .asset-button[hidden], .passage [hidden] { display: none; }
+.passage [role=status]:empty { display: none; }
+.quiz-choices button { display: block; width: 100%; margin: .45rem 0; text-align: left; }
+.quiz-choices button[aria-pressed=true] { background: var(--spartan-green); color: white; opacity: 1; }
+.passage #quiz-status:focus { outline: 2px solid var(--spartan-green); outline-offset: 3px; }
 </style><script role="script" id="twine-user-script" type="text/twine-javascript">
 Config.history.maxStates = 1;
 
-// Route order and coordinates follow MSU's Campus Highlights tour:
-// https://virtualtour.msu.edu/tour/campus-highlights-tour/
+// Route coordinates and landmark histories: https://virtualtour.msu.edu/tour/campus-highlights-tour/
+// Library entrances: https://lib.msu.edu/contact
 setup.stops = [
   {
-    name: 'Broad Art Museum', latitude: 42.733068, longitude: -84.476930,
-    directions: 'Start on the sidewalk by the museum’s entrance on East Circle Drive.',
-    clue: 'Look for the angled, ribbed panels on the outside. What material are they made of?',
-    answers: ['steel', 'stainless steel', 'metal'],
-    fact: 'Architect Zaha Hadid designed the museum. Its folded stainless-steel exterior changes appearance as you walk past.'
+    "name": "Broad Art Museum",
+    "latitude": 42.733068,
+    "longitude": -84.47693,
+    "directions": "Start on the sidewalk by the museum’s entrance on East Circle Drive.",
+    "target": "Find the angular, ribbed metal building at the east end of the route.",
+    "question": "Who designed the building with the folded stainless-steel exterior?",
+    "options": [
+      "Zaha Hadid",
+      "Frank Lloyd Wright",
+      "I. M. Pei"
+    ],
+    "correct": 0,
+    "fact": "Zaha Hadid designed the museum. Its folded steel exterior looks different as you walk past."
   },
   {
-    name: 'MSU Union', latitude: 42.734296, longitude: -84.482652,
-    directions: 'Follow the campus-side sidewalk west along Grand River Avenue to the Union at the north end of West Circle Drive.',
-    clue: 'Read the building’s name outside. What word comes after “MSU”?',
-    answers: ['Union', 'MSU Union', 'Student Union'],
-    fact: 'The Union opened in 1925. Students, faculty, alumni and supporters helped dig the basement by hand.'
+    "name": "MSU Union",
+    "latitude": 42.734296,
+    "longitude": -84.482652,
+    "directions": "Follow the campus-side sidewalk west along Grand River Avenue to the north end of West Circle Drive.",
+    "target": "Find the MSU Union entrance and look for the building’s name outside.",
+    "question": "How did students and other supporters help build the Union?",
+    "options": [
+      "They designed its clock tower",
+      "They dug the basement by hand",
+      "They cast its bronze doors"
+    ],
+    "correct": 1,
+    "fact": "Students, faculty, alumni and supporters helped dig the basement by hand. The Union opened in 1925."
   },
   {
-    name: 'Beaumont Tower', latitude: 42.732431, longitude: -84.482014,
-    directions: 'Head south along the West Circle Drive sidewalks, then take the path into the lawn around the tower.',
-    clue: 'Look high on the tower. What do the hands on the circular face belong to?',
-    answers: ['clock', 'a clock', 'clock face'],
-    fact: 'Beaumont Tower marks the former site of College Hall. Its carillon chimes on the quarter hour.'
+    "name": "Beaumont Tower",
+    "latitude": 42.732431,
+    "longitude": -84.482014,
+    "directions": "Head south on the West Circle Drive sidewalks, then follow the paved path into the lawn.",
+    "target": "Find the stone clock tower on the lawn.",
+    "question": "Which earlier MSU building stood on the site of Beaumont Tower?",
+    "options": [
+      "Student Services",
+      "Spartan Stadium",
+      "College Hall"
+    ],
+    "correct": 2,
+    "fact": "Beaumont Tower marks the former site of College Hall, MSU’s first academic building."
   },
   {
-    name: 'MSU Main Library', latitude: 42.730859, longitude: -84.483372,
-    directions: 'Follow the paths south to the Main Library. Walk around to its Red Cedar entrance and stay on the paved path.',
-    clue: 'Face away from the library at the Red Cedar entrance. What natural feature is just beyond the path?',
-    answers: ['river', 'a river', 'Red Cedar', 'Red Cedar River', 'the Red Cedar River'],
-    fact: 'The Main Library has two entrances named for nearby landmarks: Beaumont and Red Cedar.'
+    "name": "Red Cedar Entrance",
+    "latitude": 42.730859,
+    "longitude": -84.483372,
+    "directions": "Follow the paths south to the Main Library. Walk around to the south side and stay on the paved path.",
+    "target": "Find the library door that faces the Red Cedar River.",
+    "question": "What is the name of the Main Library’s other entrance, on West Circle Drive?",
+    "options": [
+      "North Hall Entrance",
+      "Beaumont Entrance",
+      "Spartan Entrance"
+    ],
+    "correct": 1,
+    "fact": "The Main Library’s Beaumont Entrance faces West Circle Drive. The Red Cedar Entrance faces the river."
   },
   {
-    name: 'Spartan Stadium', latitude: 42.728186, longitude: -84.484876,
-    directions: 'Use a pedestrian bridge across the Red Cedar River and follow the sidewalks to the stadium. Stop on the public sidewalk outside the gates.',
-    clue: 'Look at the venue’s name outside. Which word comes immediately before “Stadium”?',
-    answers: ['Spartan', 'Spartan Stadium'],
-    fact: 'The stadium is home to MSU football. The original Spartan Statue is kept inside the stadium tower.'
+    "name": "Spartan Stadium",
+    "latitude": 42.728186,
+    "longitude": -84.484876,
+    "directions": "Use a pedestrian bridge across the Red Cedar River and follow the sidewalks to the stadium.",
+    "target": "Find the stadium gates and stop on the public sidewalk outside.",
+    "question": "Which MSU team calls Spartan Stadium home?",
+    "options": [
+      "Football",
+      "Ice hockey",
+      "Basketball"
+    ],
+    "correct": 0,
+    "fact": "Spartan Stadium is MSU’s football venue. The original Spartan Statue is kept inside the stadium tower."
   },
   {
-    name: 'Sparty Statue', latitude: 42.731131, longitude: -84.487499,
-    directions: 'Head northwest on campus sidewalks toward Chestnut Road and Kalamazoo Street. Approach the outdoor bronze statue from the pedestrian area.',
-    clue: 'Look at the bronze Spartan. What is he wearing on his head?',
-    answers: ['helmet', 'a helmet', 'Spartan helmet', 'war helmet'],
-    fact: 'The outdoor bronze Sparty is a replica. The Spartan Marching Band protects it during the “Sparty Watch” tradition.'
+    "name": "Sparty Statue",
+    "latitude": 42.731131,
+    "longitude": -84.487499,
+    "directions": "Head northwest toward Chestnut Road and Kalamazoo Street. Approach the sculpture from the pedestrian area.",
+    "target": "Find the outdoor bronze Spartan and its brick base.",
+    "question": "Who guards the bronze statue during the Sparty Watch tradition?",
+    "options": [
+      "MSU Libraries staff",
+      "The university tour guides",
+      "The Spartan Marching Band"
+    ],
+    "correct": 2,
+    "fact": "The Spartan Marching Band guards the outdoor statue before the Michigan game in a tradition called Sparty Watch."
   }
 ];
 
-const checkInRadius = 100; // meters; allows for the outdoor viewing area and phone GPS variation
+const checkInRadius = 100; // meters, allowing for outdoor viewing areas and phone GPS variation
 let pendingLocation;
 let pendingMeasurement;
 let requestNumber = 0;
@@ -177,7 +269,6 @@ let requestNumber = 0;
 const find = selector => document.querySelector('#passages .passage:last-child ' + selector);
 const setText = (selector, text) => { find(selector).textContent = text; };
 const currentStop = () => setup.stops[State.variables.stopIndex];
-const normalize = answer => answer.toLowerCase().replace(/[^a-z0-9]/g, '');
 const nextRequestId = () => 'east-lansing-' + Date.now() + '-' + ++requestNumber;
 
 function post(message) {
@@ -197,6 +288,7 @@ function distanceInMeters(latitude, longitude, stop) {
 function finishCheckIn(message) {
   clearTimeout(pendingLocation.timer);
   pendingLocation = undefined;
+  if (State.passage !== 'Clue') return;
   find('#check-in').disabled = false;
   setText('#location-status', message);
 }
@@ -205,12 +297,12 @@ window.onLocationJSON = function (json) {
   const result = JSON.parse(json);
   if (!pendingLocation || result.context !== pendingLocation.id || State.passage !== 'Clue') return;
   if (!Number.isFinite(result.latitude) || !Number.isFinite(result.longitude)) {
-    finishCheckIn('Location is unavailable. Check that location services and permission are on, then try again.');
+    finishCheckIn('Location is unavailable. Turn on location services, allow access, and try again.');
   } else if (distanceInMeters(result.latitude, result.longitude, currentStop()) > checkInRadius) {
-    finishCheckIn('You’re still outside this stop. Follow the directions above and try again from the sidewalk near the landmark.');
+    finishCheckIn('You’re still outside this stop. Move closer to the landmark and tap Found It again.');
   } else {
-    finishCheckIn('Location confirmed. Enter your answer below.');
-    find('#answer-form').hidden = false;
+    finishCheckIn('');
+    Engine.play('Checkpoint');
   }
 };
 
@@ -218,35 +310,47 @@ function finishMeasurement(status) {
   clearTimeout(pendingMeasurement.timer);
   pendingMeasurement = undefined;
   if (State.passage !== 'Checkpoint') return;
+
   const recorded = status === 'recorded';
   find('#measure').disabled = recorded;
-  find('#next-stop').disabled = false;
-  setText('#next-stop', recorded ? nextStopLabel() : 'Continue without measurement');
+  find('#skip-measurement').disabled = false;
+  find('#skip-measurement').hidden = recorded;
+  find('#measurement-continue').hidden = !recorded;
   setText('#measurement-status', {
     recorded: 'Measurement recorded.',
-    busy: 'The app needs a short break between measurements. Wait and try again, or continue without this test.',
-    failed: 'The speed test couldn’t finish. You can retry or continue without this test.'
-  }[status] || 'No measurement result yet. You can try again or continue.');
+    busy: 'The app needs a short break between tests. Wait and try again, or skip this test.',
+    failed: 'The speed test couldn’t finish. Try again or skip this test.'
+  }[status] || 'No measurement result yet. Try again or skip this test.');
 }
 
 window.onMeasurementResult = function (result) {
   if (pendingMeasurement && result.requestId === pendingMeasurement.id) finishMeasurement(result.status);
 };
 
-function nextStopLabel() {
-  return State.variables.stopIndex + 1 < setup.stops.length ? 'Next stop' : 'Finish hunt';
-}
-
 $(document).on(':passagedisplay', function () {
-  if (State.passage === 'Clue') {
-    const stop = currentStop();
-    setText('#progress', 'Stop ' + (State.variables.stopIndex + 1) + ' of ' + setup.stops.length);
-    setText('#stop-name', stop.name);
-    setText('#directions', stop.directions);
-    setText('#clue', stop.clue);
-  } else if (State.passage === 'Checkpoint') {
-    setText('#fact', currentStop().fact);
-    setText('#next-stop', 'Continue without measurement');
+  const stop = currentStop();
+  switch (State.passage) {
+    case 'Clue':
+      setText('#progress', 'Stop ' + (State.variables.stopIndex + 1) + ' of ' + setup.stops.length);
+      setText('#stop-name', stop.name);
+      setText('#directions', stop.directions);
+      setText('#target', stop.target);
+      break;
+    case 'Checkpoint':
+      setText('#landmark-found', 'Found: ' + stop.name);
+      break;
+    case 'Trivia':
+      setText('#quiz-landmark', stop.name);
+      setText('#quiz-question', stop.question);
+      for (const [index, option] of stop.options.entries()) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'secondary';
+        button.dataset.answer = index;
+        button.textContent = option;
+        find('#quiz-choices').append(button);
+      }
+      break;
   }
 });
 
@@ -260,25 +364,15 @@ $(document).on('click', '#check-in', function () {
     timer: setTimeout(() => finishCheckIn('Location check timed out. Try again.'), 15000)
   };
   if (!post({command: 'getLocation', context: id})) {
-    finishCheckIn('Open this hunt in the NetGauge app to check in.');
+    finishCheckIn('Open this hunt in NetGauge to check in at the landmark.');
   }
-});
-
-$(document).on('submit', '#answer-form', function (event) {
-  event.preventDefault();
-  const answer = normalize(find('#answer').value);
-  if (!currentStop().answers.some(option => normalize(option) === answer)) {
-    setText('#answer-status', 'Try again. Take another look at the landmark and reread the clue.');
-    return;
-  }
-  Engine.play('Checkpoint');
 });
 
 $(document).on('click', '#measure', function () {
   if (pendingMeasurement) return;
   const id = nextRequestId();
   this.disabled = true;
-  find('#next-stop').disabled = true;
+  find('#skip-measurement').disabled = true;
   setText('#measurement-status', 'Measuring your connection. Stay at this stop until the test finishes.');
   pendingMeasurement = {
     id,
@@ -287,39 +381,65 @@ $(document).on('click', '#measure', function () {
   if (!post({command: 'getInternetMeasurement', requestId: id})) finishMeasurement('failed');
 });
 
+$(document).on('click', '#measurement-continue, #skip-measurement', function () {
+  if (!pendingMeasurement) Engine.play('Trivia');
+});
+
+$(document).on('click', '#quiz-choices button', function () {
+  const stop = currentStop();
+  if (Number(this.dataset.answer) !== stop.correct) {
+    setText('#quiz-status', 'Not quite. Try another answer.');
+    return;
+  }
+  this.setAttribute('aria-pressed', 'true');
+  for (const button of find('#quiz-choices').querySelectorAll('button')) button.disabled = true;
+  setText('#quiz-status', 'Correct! ' + stop.fact);
+  find('#next-stop').hidden = false;
+  find('#quiz-status').focus();
+});
+
 $(document).on('click', '#next-stop', function () {
-  if (pendingMeasurement) return;
   State.variables.stopIndex += 1;
   Engine.play(State.variables.stopIndex < setup.stops.length ? 'Clue' : 'finishGame');
 });
 </script>
 <tw-passagedata pid="1" name="StoryInit" tags="nobr" position="125,150" size="100,100">&lt;&lt;set $stopIndex to 0&gt;&gt;</tw-passagedata>
-<tw-passagedata pid="2" name="Start" tags="nobr" position="250,150" size="100,100">&lt;h1&gt;East Lansing Scavenger Hunt&lt;/h1&gt;
-&lt;p&gt;Follow six outdoor clues around Michigan State University. Start at the Broad Art Museum and finish at the outdoor Sparty Statue.&lt;/p&gt;
-&lt;p&gt;Allow about 35–50 minutes for walking, solving clues and testing your connection. Stay on public sidewalks and use marked crossings. You can play without going inside any buildings.&lt;/p&gt;
-&lt;p&gt;At each stop, check in, solve the clue and run a speed test. If the connection can’t run a test, you can still finish the hunt.&lt;/p&gt;
-&lt;&lt;button &quot;Start hunt&quot; &quot;Clue&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;</tw-passagedata>
-<tw-passagedata pid="3" name="Clue" tags="nobr" position="375,150" size="100,100">&lt;p id=&quot;progress&quot;&gt;&lt;/p&gt;
+<tw-passagedata pid="2" name="Start" tags="nobr" position="250,150" size="100,100">&lt;section class=&quot;hunt-screen&quot;&gt;
+&lt;h1&gt;East Lansing Scavenger Hunt&lt;/h1&gt;
+&lt;p&gt;Find six outdoor landmarks on the MSU campus, from the Broad Art Museum to the bronze Sparty Statue.&lt;/p&gt;
+&lt;p&gt;At each stop, tap &lt;strong&gt;Found It&lt;/strong&gt;, measure your internet connection, and answer a question about the landmark.&lt;/p&gt;
+&lt;p&gt;Allow about 35–50 minutes. Stay on public sidewalks and use marked crossings.&lt;/p&gt;
+&lt;&lt;button &quot;Start hunt&quot; &quot;Clue&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;
+&lt;/section&gt;</tw-passagedata>
+<tw-passagedata pid="3" name="Clue" tags="nobr" position="375,150" size="100,100">&lt;section class=&quot;hunt-screen&quot;&gt;
+&lt;p id=&quot;progress&quot; class=&quot;stop-counter&quot;&gt;&lt;/p&gt;
 &lt;h1 id=&quot;stop-name&quot;&gt;&lt;/h1&gt;
+&lt;p id=&quot;target&quot; class=&quot;target-description&quot;&gt;&lt;/p&gt;
 &lt;p id=&quot;directions&quot;&gt;&lt;/p&gt;
-&lt;p id=&quot;clue&quot;&gt;&lt;/p&gt;
-&lt;button id=&quot;check-in&quot; type=&quot;button&quot;&gt;Check in at this stop&lt;/button&gt;
+&lt;button id=&quot;check-in&quot; type=&quot;button&quot; class=&quot;asset-button&quot;&gt;&lt;img src=&quot;buttons/item_found_btn.png&quot; alt=&quot;Found It&quot;&gt;&lt;/button&gt;
 &lt;p id=&quot;location-status&quot; role=&quot;status&quot;&gt;&lt;/p&gt;
-&lt;form id=&quot;answer-form&quot; hidden&gt;
-&lt;label for=&quot;answer&quot;&gt;Your answer&lt;/label&gt;
-&lt;input id=&quot;answer&quot; type=&quot;text&quot; required autocomplete=&quot;off&quot;&gt;
-&lt;button type=&quot;submit&quot;&gt;Submit answer&lt;/button&gt;
-&lt;p id=&quot;answer-status&quot; role=&quot;status&quot;&gt;&lt;/p&gt;
-&lt;/form&gt;</tw-passagedata>
-<tw-passagedata pid="4" name="Checkpoint" tags="nobr" position="500,150" size="100,100">&lt;h1&gt;Clue solved!&lt;/h1&gt;
-&lt;p id=&quot;fact&quot;&gt;&lt;/p&gt;
-&lt;p&gt;Take a connection measurement from this stop before moving on.&lt;/p&gt;
+&lt;/section&gt;</tw-passagedata>
+<tw-passagedata pid="4" name="Checkpoint" tags="nobr" position="500,150" size="100,100">&lt;section class=&quot;hunt-screen&quot;&gt;
+&lt;h1 id=&quot;landmark-found&quot;&gt;&lt;/h1&gt;
+&lt;p&gt;Run a speed test here before you leave the landmark.&lt;/p&gt;
 &lt;button id=&quot;measure&quot; type=&quot;button&quot;&gt;Measure internet&lt;/button&gt;
-&lt;button id=&quot;next-stop&quot; class=&quot;secondary&quot; type=&quot;button&quot;&gt;Continue without measurement&lt;/button&gt;
-&lt;p id=&quot;measurement-status&quot; role=&quot;status&quot;&gt;&lt;/p&gt;</tw-passagedata>
-<tw-passagedata pid="5" name="finishGame" tags="nobr" position="625,150" size="100,100">&lt;h1&gt;Hunt complete!&lt;/h1&gt;
-&lt;p&gt;You solved all six clues and reached the outdoor Sparty Statue.&lt;/p&gt;
-&lt;p&gt;Tap the app’s back button to return to the game catalog.&lt;/p&gt;</tw-passagedata>
+&lt;button id=&quot;skip-measurement&quot; class=&quot;secondary&quot; type=&quot;button&quot;&gt;Skip speed test&lt;/button&gt;
+&lt;p id=&quot;measurement-status&quot; role=&quot;status&quot;&gt;&lt;/p&gt;
+&lt;button id=&quot;measurement-continue&quot; type=&quot;button&quot; class=&quot;asset-button&quot; hidden&gt;&lt;img src=&quot;buttons/continue_btn.png&quot; alt=&quot;Continue to the campus question&quot;&gt;&lt;/button&gt;
+&lt;/section&gt;</tw-passagedata>
+<tw-passagedata pid="5" name="finishGame" tags="nobr" position="625,150" size="100,100">&lt;section class=&quot;hunt-screen&quot;&gt;
+&lt;h1&gt;Hunt complete!&lt;/h1&gt;
+&lt;p&gt;You found all six MSU landmarks and finished the campus quiz.&lt;/p&gt;
+&lt;p&gt;Tap the app’s back button to return to the game catalog.&lt;/p&gt;
+&lt;/section&gt;</tw-passagedata>
+<tw-passagedata pid="6" name="Trivia" tags="nobr" position="750,150" size="100,100">&lt;section class=&quot;hunt-screen&quot;&gt;
+&lt;p id=&quot;quiz-landmark&quot; class=&quot;stop-counter&quot;&gt;&lt;/p&gt;
+&lt;h1&gt;Campus trivia&lt;/h1&gt;
+&lt;p id=&quot;quiz-question&quot;&gt;&lt;/p&gt;
+&lt;div id=&quot;quiz-choices&quot; class=&quot;quiz-choices&quot; role=&quot;group&quot; aria-labelledby=&quot;quiz-question&quot;&gt;&lt;/div&gt;
+&lt;p id=&quot;quiz-status&quot; role=&quot;status&quot; tabindex=&quot;-1&quot;&gt;&lt;/p&gt;
+&lt;button id=&quot;next-stop&quot; type=&quot;button&quot; class=&quot;asset-button&quot; hidden&gt;&lt;img src=&quot;buttons/continue_btn.png&quot; alt=&quot;Continue the hunt&quot;&gt;&lt;/button&gt;
+&lt;/section&gt;</tw-passagedata>
 </tw-storydata>
 	<script id="script-sugarcube" type="text/javascript">
 	/*! SugarCube JS */

@@ -124,8 +124,8 @@ Future<void> showCustomPopup(BuildContext context, GameData game) {
   }
   if (game.text == eastLansingScavengerHuntTitle) {
     title = eastLansingScavengerHuntTitle;
-    content = 'Solve six outdoor clues and measure connectivity on a walking '
-        'route through the Michigan State University campus.';
+    content = 'Find six outdoor MSU landmarks, measure internet connectivity, '
+        'and answer campus trivia along the way.';
     gameURL = 'east_lansing_scavenger_hunt.html';
   }
   if (game.text == "Measure Internet") {
