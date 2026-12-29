@@ -21,7 +21,12 @@ CommunityData data(List<CommunityPoint> points, {List<PlayPoint> plays = const [
       stats: computeCommunityStats(points, plays, flagstaff, communityRadiusMiles * milesToMeters),
     );
 
-Future<void> show(WidgetTester tester, Future<CommunityData> Function() loader, {ThemeData? theme}) async {
+Future<void> show(
+  WidgetTester tester,
+  Future<CommunityData> Function() loader, {
+  ThemeData? theme,
+  Size surfaceSize = const Size(411, 900),
+}) async {
   // tests cannot download map tiles (every request gets a 400), which is expected here, so ignore only that
   final originalOnError = FlutterError.onError;
   FlutterError.onError = (details) {
@@ -30,7 +35,7 @@ Future<void> show(WidgetTester tester, Future<CommunityData> Function() loader, 
   };
   addTearDown(() => FlutterError.onError = originalOnError);
 
-  await tester.binding.setSurfaceSize(const Size(411, 900));
+  await tester.binding.setSurfaceSize(surfaceSize);
   addTearDown(() => tester.binding.setSurfaceSize(null));
   await tester.pumpWidget(MaterialApp(theme: theme, home: CommunityStatistics(loader: loader)));
   await tester.pump();
@@ -74,6 +79,27 @@ void main() {
     expect(find.text('Played 2 times'), findsOneWidget);
     expect(find.text('Soul Seeker: 1 play'), findsOneWidget);
     expect(find.text('3'), findsOneWidget); // measurements collected
+  });
+
+  testWidgets('stat cards have the same size when text wraps on a narrow screen', (tester) async {
+    await show(
+      tester,
+      () async => data(List.filled(4, point(35.20, -111.65, down: 48.7, up: 5.7))),
+      surfaceSize: const Size(320, 700),
+    );
+
+    final measurementCard = find.ancestor(
+      of: find.text('Measurements collected'),
+      matching: find.byType(Card),
+    );
+    final measurementBounds = tester.getRect(measurementCard);
+    for (final value in ['48.7 Mbps', '5.7 Mbps']) {
+      final speedCard = find.ancestor(of: find.text(value), matching: find.byType(Card));
+      final speedBounds = tester.getRect(speedCard);
+      expect(speedBounds.width, closeTo(measurementBounds.width, 0.01));
+      expect(speedBounds.height, measurementBounds.height);
+      expect(speedBounds.top, measurementBounds.top);
+    }
   });
 
   testWidgets('the speed test can be the most frequently played game', (tester) async {

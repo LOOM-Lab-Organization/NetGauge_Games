@@ -287,8 +287,13 @@ class _CommunityStatisticsState extends State<CommunityStatistics> {
         child: Padding(
           padding: const EdgeInsets.all(12),
           child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Text(value, style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold)),
+              Text(
+                value,
+                textAlign: TextAlign.center,
+                style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
+              ),
               const SizedBox(height: 4),
               Text(label, textAlign: TextAlign.center, style: const TextStyle(fontSize: 13)),
             ],
@@ -318,12 +323,15 @@ class _CommunityStatisticsState extends State<CommunityStatistics> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
-            children: [
-              _statTile('Measurements collected', '${stats.total}'),
-              _statTile('Average download', stats.averageDownload == null ? '-' : '${stats.averageDownload!.toStringAsFixed(1)} Mbps'),
-              _statTile('Average upload', stats.averageUpload == null ? '-' : '${stats.averageUpload!.toStringAsFixed(1)} Mbps'),
-            ],
+          IntrinsicHeight(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                _statTile('Measurements collected', '${stats.total}'),
+                _statTile('Average download', stats.averageDownload == null ? '-' : '${stats.averageDownload!.toStringAsFixed(1)} Mbps'),
+                _statTile('Average upload', stats.averageUpload == null ? '-' : '${stats.averageUpload!.toStringAsFixed(1)} Mbps'),
+              ],
+            ),
           ),
           const SizedBox(height: 8),
           const Text('Most frequently played game', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
