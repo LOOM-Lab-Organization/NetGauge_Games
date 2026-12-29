@@ -19,6 +19,7 @@ import 'package:provider/provider.dart';
 import 'app_theme.dart';
 
 final loggingService = GetIt.instance<LoggingService>();
+const eastLansingScavengerHuntTitle = 'East Lansing Scavenger Hunt';
 
 class GameData {
   final String text;
@@ -120,6 +121,12 @@ Future<void> showCustomPopup(BuildContext context, GameData game) {
     content = "Search for pictures and fun facts!";
     gameURL = 'hozhoni_scavenger_hunt.html';
     imagePath = game.imagePath;
+  }
+  if (game.text == eastLansingScavengerHuntTitle) {
+    title = eastLansingScavengerHuntTitle;
+    content = 'Solve six outdoor clues and measure connectivity on a walking '
+        'route through the Michigan State University campus.';
+    gameURL = 'east_lansing_scavenger_hunt.html';
   }
   if (game.text == "Measure Internet") {
     title = "Measure Internet";

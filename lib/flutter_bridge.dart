@@ -62,6 +62,7 @@ class _WebViewPageState extends State<WebViewPage> {
   // reads the current game page aloud when the player taps the Listen button
   final PageReader _reader = PageReader();
   DateTime? _lastMeasurementTime;
+  bool _measurementInProgress = false;
   // who this play belongs to, so a save goes back to the same person; read once, because the saved progress has to
   // be written while the game screen is closing, when the providers are no longer reachable
   late final String _account;
@@ -318,14 +319,19 @@ class _WebViewPageState extends State<WebViewPage> {
 
         // collects internet measurements, sends back to game
         case 'getInternetMeasurement':
+          final requestId = data['requestId'];
           final now = DateTime.now();
-          if (_lastMeasurementTime != null &&
-              now.difference(_lastMeasurementTime!).inSeconds < 30) {
+          if (_measurementInProgress ||
+              (_lastMeasurementTime != null &&
+                  now.difference(_lastMeasurementTime!).inSeconds < 30)) {
             debugPrint("[FLUTTER_BRIDGE] Measurement skipped — cooldown active.");
             loggingService.logEvent('Player requested to measure internet, but API is in cooldown.', email: userData.email);
+            unawaited(_sendMeasurementResult(requestId, 'busy'));
             break;
           }
+          final sessionId = SessionManager.sessionId;
           _lastMeasurementTime = now;
+          _measurementInProgress = true;
           try {
             debugPrint("[FLUTTER_BRIDGE]: Calling getInternetMeasurement, recording speed.");
             // the connection the test runs on, read before and after so a change part way through is flagged
@@ -338,17 +344,13 @@ class _WebViewPageState extends State<WebViewPage> {
             final networkAtEnd = await NetworkContext.capture();
 
             // get user location; the measurement is still recorded without it if location is unavailable
-            LocationData? loc;
-            try {
-              loc = await determineLocationData();
-            } catch (e) {
-              debugPrint("[FLUTTER_BRIDGE] Location unavailable, recording measurement without it: $e");
-            }
+            final loc = await _currentLocation();
 
             // VPN and fake-location signals from before and after the test; a problem at either time counts
             final integrity = integrityAtStart.mergedWith(
               await IntegrityChecks.instance.capture(network: networkAtEnd, position: loc?.position),
             );
+            if (!mounted || SessionManager.sessionId != sessionId) break;
 
             InternetMeasurement measurement = InternetMeasurement(
               uploadSpeed:  upload['speedMbps'],
@@ -374,7 +376,7 @@ class _WebViewPageState extends State<WebViewPage> {
               if (download['jitter'] != null) 'jitter': download['jitter'],
               if (download['packetLoss'] != null) 'packet_loss': download['packetLoss'],
               'timestamp': FieldValue.serverTimestamp(),
-              'session_id': SessionManager.sessionId,
+              'session_id': sessionId,
               'network': networkAtStart.toMeasurementField(atEnd: networkAtEnd),
               'mlab': mlab.toMeasurementField(),
               ...integrity.toMeasurementFields(networkChanged: networkAtStart.type != networkAtEnd.type),
@@ -386,29 +388,21 @@ class _WebViewPageState extends State<WebViewPage> {
               SessionManager.sessionLocationPoints.add(point);
 
               // convert point to geohash, this is for mapping points later
-              final GeoFirePoint geoFirePoint = GeoFirePoint(GeoPoint(point.longitude, point.latitude));
+              final GeoFirePoint geoFirePoint = GeoFirePoint(GeoPoint(point.latitude, point.longitude));
               checkData['latitude'] = loc.position.latitude;
               checkData['longitude'] = loc.position.longitude;
               checkData['geohash'] = geoFirePoint.geohash;
             }
 
-            try {
-              debugPrint("Attempting to write to Firestore...");
-              final savedRef = await FirebaseFirestore.instance
-                  .collection('measurements')
-                  .doc(userData.email)
-                  .collection('collected_measurements')
-                  .add(checkData);
-              debugPrint("Write successful!");
-              // also publish the anonymized copy that the shared map reads
-              await PublicMeasurements.publish(savedRef.id, checkData);
-            } catch (e) {
-              debugPrint("Firestore Error: $e");
-            }
+            unawaited(_publishGameMeasurement(userData.email, checkData));
+            unawaited(_sendMeasurementResult(requestId, 'recorded'));
 
           } catch (e) {
-          debugPrint("[FLUTTER_BRIDGE] Error in getInternetMeasurement: $e"); // ✅ visible errors
-        }
+            debugPrint("[FLUTTER_BRIDGE] Error in getInternetMeasurement: $e");
+            unawaited(_sendMeasurementResult(requestId, 'failed'));
+          } finally {
+            _measurementInProgress = false;
+          }
 
           break;
 
@@ -417,6 +411,29 @@ class _WebViewPageState extends State<WebViewPage> {
       }
     } catch (e) {
       debugPrint("[HANDLENATIVEMESSAGE] Error decoding message: $e");
+    }
+  }
+
+  Future<void> _publishGameMeasurement(String email, Map<String, dynamic> measurement) async {
+    try {
+      final savedRef = await FirebaseFirestore.instance
+          .collection('measurements')
+          .doc(email)
+          .collection('collected_measurements')
+          .add(measurement);
+      await PublicMeasurements.publish(savedRef.id, measurement);
+    } catch (e) {
+      debugPrint('[FLUTTER_BRIDGE] Could not publish game measurement: $e');
+    }
+  }
+
+  Future<void> _sendMeasurementResult(Object? requestId, String status) async {
+    if (requestId is! String || !mounted) return;
+    final result = jsonEncode({'requestId': requestId, 'status': status});
+    try {
+      await controller.runJavaScript('window.onMeasurementResult?.($result)');
+    } catch (e) {
+      debugPrint('[FLUTTER_BRIDGE] Could not return measurement status: $e');
     }
   }
 
