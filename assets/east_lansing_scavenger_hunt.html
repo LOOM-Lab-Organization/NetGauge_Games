@@ -175,6 +175,8 @@ Config.history.maxStates = 1;
 // Check-in pins use outdoor approaches to doors mapped by MSU GIS and paths and landmarks from OpenStreetMap.
 // https://maps.msu.edu/interactive/ | https://www.openstreetmap.org/copyright
 // Library approach: https://lib.msu.edu/directions
+// Museum: https://museum.msu.edu/exhibition/second-floor-landing/
+// Café: https://eatatstate.msu.edu/campus-dining/starbucks
 setup.stops = [
   {
     "name": "Broad Art Museum",
@@ -199,32 +201,32 @@ setup.stops = [
     }
   },
   {
-    "name": "MSU Union",
-    "latitude": 42.734025,
-    "longitude": -84.483119,
-    "directions": "Follow the campus-side sidewalk west along Grand River Avenue. Check in at the main doors facing the lawn on the south side of the Union.",
-    "target": "Find the MSU Union entrance and look for the building’s name outside.",
-    "question": "How did students and other supporters help build the Union?",
+    "name": "MSU Museum Entrance",
+    "latitude": 42.73168,
+    "longitude": -84.48169,
+    "directions": "From the Broad Art Museum, follow campus sidewalks west toward West Circle Drive. Check in on the sidewalk outside the museum at 409 West Circle Drive.",
+    "target": "Find the stone arch with MUSEUM carved above the front doors.",
+    "question": "Which animals’ skeletons can visitors see on the museum’s second-floor landing?",
     "options": [
-      "They designed its clock tower",
-      "They dug the basement by hand",
-      "They cast its bronze doors"
+      "African and Asian elephants",
+      "Giraffes and okapis",
+      "Camels and llamas"
     ],
-    "correct": 1,
-    "fact": "Students, faculty, alumni and supporters helped dig the basement by hand. The Union opened in 1925.",
+    "correct": 0,
+    "fact": "The landing displays African and Asian elephant skeletons alongside a mammoth skull.",
     "photo": {
-      "file": "union.jpg",
-      "alt": "The red-brick MSU Union seen from its lawn.",
-      "author": "Jeffness",
-      "source": "https://commons.wikimedia.org/wiki/File:MSU_Union.jpg",
-      "license": "by-sa/2.5"
+      "file": "museum.jpg",
+      "alt": "Stone arch and front doors of the MSU Museum, with MUSEUM carved overhead.",
+      "author": "Paul R. Burley",
+      "source": "https://commons.wikimedia.org/wiki/File:Michigan_State_University_Museum_East_Lansing_Entrance_2016-1456.jpg",
+      "license": "by-sa/4.0"
     }
   },
   {
     "name": "Beaumont Tower",
     "latitude": 42.73189,
     "longitude": -84.48228,
-    "directions": "Follow the paved paths south from the Union. Check in on the paved area just south of the tower.",
+    "directions": "From the museum entrance, walk west on the paved campus paths. Check in on the paved area just south of the tower.",
     "target": "Find the stone clock tower on the lawn.",
     "question": "Which earlier MSU building stood on the site of Beaumont Tower?",
     "options": [
@@ -266,32 +268,31 @@ setup.stops = [
     }
   },
   {
-    "name": "Spartan Stadium",
-    "latitude": 42.72923,
-    "longitude": -84.48555,
-    "directions": "Cross the Red Cedar River on the library pedestrian bridge. Follow the public sidewalk to Gate J at the northwest side of the stadium.",
-    "target": "Find Gate J on the stadium’s northwest side and stop outside the gate.",
-    "question": "Which MSU team calls Spartan Stadium home?",
+    "name": "1855 Place Starbucks",
+    "latitude": 42.728697,
+    "longitude": -84.494458,
+    "directions": "From the library, head west to Harrison Road. Use a marked crossing to reach 500 S Harrison Road.",
+    "target": "Find the Starbucks sign at 1855 Place and check in outside the north entrance.",
+    "question": "Where is the other full-service Starbucks operated by MSU Culinary Services?",
     "options": [
-      "Football",
-      "Ice hockey",
-      "Basketball"
+      "At Beaumont Tower",
+      "At Spartan Stadium",
+      "At the Main Library"
     ],
-    "correct": 0,
-    "fact": "Spartan Stadium is MSU’s football venue. The original Spartan Statue is kept inside the stadium tower.",
+    "correct": 2,
+    "fact": "MSU Culinary Services operates full-service Starbucks locations at 1855 Place and the Main Library, where you stopped earlier.",
     "photo": {
-      "file": "stadium.jpg",
-      "alt": "Brick and glass exterior of Spartan Stadium.",
-      "author": "Jeffness",
-      "source": "https://commons.wikimedia.org/wiki/File:MSU_Spartan_Stadium_Facade.jpg",
-      "license": "by-sa/2.5"
+      "file": "1855-guide.png",
+      "alt": "Map showing the check-in on the north side of 1855 Place, just west of South Harrison Road.",
+      "author": "OpenStreetMap contributors",
+      "source": "https://www.openstreetmap.org/copyright"
     }
   },
   {
     "name": "Sparty Statue",
     "latitude": 42.731083,
     "longitude": -84.487519,
-    "directions": "Head northwest on campus sidewalks toward Chestnut Road and Kalamazoo Street. Check in from the paved viewing area at the bronze statue.",
+    "directions": "From 1855 Place, head east toward campus on Kalamazoo Street. Use marked crossings and approach the statue from the paved viewing area near Chestnut Road.",
     "target": "Find the outdoor bronze Spartan and its brick base.",
     "question": "Who guards the bronze statue during the Sparty Watch tradition?",
     "options": [
@@ -356,6 +357,7 @@ window.onLocationJSON = function (json) {
     finishCheckIn('You’re still outside this stop. Move closer to the landmark and tap Found It again.');
   } else {
     finishCheckIn('');
+    State.variables.checkedInLandmark = currentStop().name;
     Engine.play('Checkpoint');
   }
 };
@@ -367,9 +369,13 @@ function showLandmarkPhoto(photo) {
   const source = find('#photo-source');
   source.href = photo.source;
   source.textContent = photo.author;
+  setText('#photo-credit', photo.license ? 'Photo by ' : 'Map data © ');
   const license = find('#photo-license');
-  license.href = 'https://creativecommons.org/licenses/' + photo.license + '/';
-  license.textContent = 'CC ' + photo.license.replace('/', ' ').toUpperCase();
+  find('#photo-license-credit').hidden = !photo.license;
+  if (photo.license) {
+    license.href = 'https://creativecommons.org/licenses/' + photo.license + '/';
+    license.textContent = 'CC ' + photo.license.replace('/', ' ').toUpperCase();
+  }
   setText('#photo-note', photo.note ? ' · ' + photo.note : '');
 }
 
@@ -396,6 +402,14 @@ window.onMeasurementResult = function (result) {
 
 $(document).on(':passagedisplay', function () {
   const stop = currentStop();
+  const index = State.variables.stopIndex;
+  const passage = State.passage;
+  // A save at the former Union or stadium checkpoint resumes at the replacement's clue.
+  if ((index === 1 || index === 4) && (passage === 'Checkpoint' || passage === 'Trivia')
+    && State.variables.checkedInLandmark !== stop.name) {
+    setTimeout(() => Engine.play('Clue'), 0);
+    return;
+  }
   switch (State.passage) {
     case 'Clue':
       setText('#progress', 'Stop ' + (State.variables.stopIndex + 1) + ' of ' + setup.stops.length);
@@ -476,14 +490,14 @@ $(document).on('click', '#next-stop', function () {
 &lt;h1&gt;East Lansing Scavenger Hunt&lt;/h1&gt;
 &lt;p&gt;Find six outdoor landmarks on the MSU campus, from the Broad Art Museum to the bronze Sparty Statue.&lt;/p&gt;
 &lt;p&gt;At each stop, tap &lt;strong&gt;Found It&lt;/strong&gt;, measure your internet connection, and answer a question about the landmark.&lt;/p&gt;
-&lt;p&gt;Allow about 35–50 minutes. Stay on public sidewalks and use marked crossings.&lt;/p&gt;
+&lt;p&gt;Allow about 45–65 minutes. Stay on public sidewalks and use marked crossings.&lt;/p&gt;
 &lt;&lt;button &quot;Start hunt&quot; &quot;Clue&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;
 &lt;/section&gt;</tw-passagedata>
 <tw-passagedata pid="3" name="Clue" tags="nobr" position="375,150" size="100,100">&lt;section class=&quot;hunt-screen&quot;&gt;
 &lt;p id=&quot;progress&quot; class=&quot;stop-counter&quot;&gt;&lt;/p&gt;
 &lt;figure class=&quot;landmark-reference&quot;&gt;
 &lt;img id=&quot;landmark-photo&quot; alt=&quot;&quot;&gt;
-&lt;figcaption&gt;Photo by &lt;a id=&quot;photo-source&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;&lt;/a&gt; · &lt;a id=&quot;photo-license&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;&lt;/a&gt;&lt;span id=&quot;photo-note&quot;&gt;&lt;/span&gt;&lt;/figcaption&gt;
+&lt;figcaption&gt;&lt;span id=&quot;photo-credit&quot;&gt;&lt;/span&gt;&lt;a id=&quot;photo-source&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;&lt;/a&gt;&lt;span id=&quot;photo-license-credit&quot;&gt; · &lt;a id=&quot;photo-license&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;&lt;/a&gt;&lt;/span&gt;&lt;span id=&quot;photo-note&quot;&gt;&lt;/span&gt;&lt;/figcaption&gt;
 &lt;/figure&gt;
 &lt;h1 id=&quot;stop-name&quot;&gt;&lt;/h1&gt;
 &lt;p id=&quot;target&quot; class=&quot;target-description&quot;&gt;&lt;/p&gt;
